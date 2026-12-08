@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { qualityStep } from './motion.js';
 
 export function scenePose(value) {
   const p = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0;
@@ -10,9 +11,9 @@ export function scenePose(value) {
 export function mountScene({ canvas, onReady = () => {}, onFailure = () => {}, reducedMotion = false, mobile = false }) {
   let renderer;
   try {
-    const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
+    const context = canvas.getContext('webgl2', { alpha: true, antialias: !mobile, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
     if (!context) { onFailure(); return null; }
-    renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+    renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: !mobile });
   } catch { onFailure(); return null; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.35 : 1.75));
   renderer.setClearColor(0x000000, 0);
@@ -100,6 +101,7 @@ export function mountScene({ canvas, onReady = () => {}, onFailure = () => {}, r
   let last = -1;
   let previousClock = null;
   let elapsed = 0;
+  let tier = 0, frames = 0, windowStart = null;
   function resize() {
     const box = canvas.getBoundingClientRect();
     const w = Math.max(1, box.width), h = Math.max(1, box.height);
@@ -108,6 +110,17 @@ export function mountScene({ canvas, onReady = () => {}, onFailure = () => {}, r
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
     last = -1;
+  }
+  function govern(time) {
+    if (windowStart === null) { windowStart = time; frames = 0; return; }
+    frames++;
+    if (time - windowStart < 1.5) return;
+    const next = qualityStep(frames / (time - windowStart), tier);
+    windowStart = null;
+    if (next === tier) return;
+    tier = next;
+    if (tier === 1) { renderer.setPixelRatio(1); resize(); }
+    else { paused = true; onFailure(); }
   }
   function update(time = 0) {
     if (disposed || paused) return;
@@ -134,6 +147,7 @@ export function mountScene({ canvas, onReady = () => {}, onFailure = () => {}, r
     shadow.position.x = assembly.position.x;
     shadow.material.opacity = 1 - pose.open * 0.6;
     renderer.render(world, camera);
+    if (!reducedMotion) govern(time);
     last = time;
   }
   const contextLost = event => { event.preventDefault(); paused = true; onFailure(); };
@@ -146,8 +160,8 @@ export function mountScene({ canvas, onReady = () => {}, onFailure = () => {}, r
     setProgress(value) { pose = scenePose(value); last = -1; },
     setPointer(x, y) { pointer = { x: Math.max(-1, Math.min(1, x)), y: Math.max(-1, Math.min(1, y)) }; },
     resize,
-    pause() { paused = true; previousClock = null; },
-    resume() { paused = false; previousClock = null; last = -1; },
+    pause() { paused = true; previousClock = null; windowStart = null; },
+    resume() { paused = false; previousClock = null; windowStart = null; last = -1; },
     getState() { return { ...pose, paused }; },
     destroy() {
       disposed = true;

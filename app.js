@@ -165,7 +165,8 @@ function navigation(copy) {
 async function setupExperience(copy) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 801px)');
-  const policy = motionPolicy({ reducedMotion: reduce.matches, saveData: navigator.connection?.saveData, width: innerWidth });
+  const policy = motionPolicy({ reducedMotion: reduce.matches, saveData: navigator.connection?.saveData, width: innerWidth,
+    lowEnd: navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2 });
   let sculpture;
   let lenis;
   let manuallyPaused = false;
@@ -176,7 +177,7 @@ async function setupExperience(copy) {
       const { mountScene } = await import('./scene.js');
       sculpture = mountScene({ canvas: $('#hero-canvas'), mobile: !desktop.matches,
         onReady() { state.classList.add('scene-ready'); state.dataset.sceneState = 'ready'; },
-        onFailure() { state.classList.remove('scene-ready'); state.dataset.sceneState = 'fallback'; motionButton.hidden = true; },
+        onFailure() { state.classList.remove('scene-ready'); state.dataset.sceneState = 'fallback'; motionButton.hidden = true; lenis?.destroy(); lenis = null; },
       });
     } catch { state.dataset.sceneState = 'fallback'; }
   } else { state.dataset.sceneState = 'static'; motionButton.hidden = true; }
@@ -187,7 +188,7 @@ async function setupExperience(copy) {
     motionButton.textContent = manuallyPaused ? copy.labels.resumeScene : copy.labels.pauseScene;
   });
   if (!sculpture) motionButton.hidden = true;
-  if (policy.smooth) {
+  if (policy.smooth && state.dataset.sceneState !== 'fallback') {
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true, anchors: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.lagSmoothing(0);
