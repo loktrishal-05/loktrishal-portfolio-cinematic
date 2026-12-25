@@ -31,7 +31,7 @@ function safeExternalLink(value) {
 }
 
 test('the complete owner-supplied project and credential collection is preserved', () => {
-  assert.equal(copy.projects.length, 13);
+  assert.equal(copy.projects.length, 15);
   assert.equal(copy.credentials.length, 16);
   assert.equal(copy.skills.length, 7);
   assert.equal(copy.projects.filter(project => project.featured).length, 6);

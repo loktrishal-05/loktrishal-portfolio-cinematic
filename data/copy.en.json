@@ -11,7 +11,7 @@
       "degree": "B.Tech - Artificial Intelligence & Data Science",
       "institution": "R.M.K. College of Engineering & Technology",
       "graduation": "Expected January 2028",
-      "cgpa": "CGPA 8.0"
+      "cgpa": "CGPA 7.6"
     }
   },
   "navigation": [
@@ -69,7 +69,7 @@
       ],
       [
         "intelligence",
-        "LangGraph / RAG / Gemini"
+        "LangGraph / RAG / LLM agents"
       ],
       [
         "data",
@@ -128,7 +128,7 @@
       "Ambassador, Zoho Catalyst program.",
       "2 internships: data science (Virtual Tech Services) and in-plant training (Chennai Port Authority)."
     ],
-    "objective": "B.Tech AI & Data Science student (CGPA 8.0) who builds agent workflows, ML pipelines and the web apps around them. Recent work: farm agents behind a safety gate, a seven-language healthcare navigator and an exoplanet classifier that runs in the browser. 2 internships completed (data science, in-plant training). Looking for an AI or full-stack internship."
+    "objective": "B.Tech AI & Data Science student (CGPA 7.6) who builds agent workflows, ML pipelines and the web apps around them. Recent work: a flaky-test agent crew, a benchmark factory for coding agents, farm agents behind a safety gate, a seven-language healthcare navigator and an exoplanet classifier that runs in the browser. 2 internships completed (data science, in-plant training). Looking for an AI or full-stack internship."
   },
   "skills": [
     {
@@ -229,6 +229,67 @@
     }
   ],
   "projects": [
+    {
+      "year": "2026",
+      "featured": true,
+      "filterGroup": "AI & ML",
+      "imageCaption": "Project concept illustration",
+      "imageWidth": 1440,
+      "imageHeight": 480,
+      "category": "Developer tools",
+      "id": "flakeledger",
+      "title": "FlakeLedger — Flaky Test Agent Crew",
+      "shortTitle": "FlakeLedger",
+      "description": "An overnight agent crew that finds flaky tests, gets them fixed and replays failing and fresh seeds to prove each fix. Every step is written to a hash-chained ledger.",
+      "tech": [
+        "TypeScript",
+        "Node.js",
+        "AI agents",
+        "SonarQube",
+        "Git worktrees"
+      ],
+      "status": "Working project",
+      "source": "https://github.com/loktrishal-05/flakeledger",
+      "demo": "https://youtu.be/pXPmHAgjHtg",
+      "image": "/projects/flakeledger-art.webp",
+      "imageAlt": "FlakeLedger title card, not a screenshot of the application",
+      "points": [
+        "One unattended run logged 71,098 test attempts in 6 h 25 min and recovered from a real crash with zero duplicate attempts.",
+        "Rejects patches that cheat (14 of 14 in the red-team set), then replays old failures and fresh seeds before a pull request is marked ready."
+      ],
+      "outcome": "71,098 test attempts in one unattended run.",
+      "event": "Night Shift hackathon, WeMakeDevs"
+    },
+    {
+      "year": "2026",
+      "featured": true,
+      "filterGroup": "AI & ML",
+      "imageCaption": "Project concept illustration",
+      "imageWidth": 1440,
+      "imageHeight": 480,
+      "category": "Developer tools",
+      "id": "codekiln",
+      "title": "CodeKiln — Benchmark Tasks for Coding Agents",
+      "shortTitle": "CodeKiln",
+      "description": "Turns a software repository into validated, tamper-resistant feature tasks for evaluating AI coding agents. A model proposes; only execution decides. Built by a team of four.",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "Harbor"
+      ],
+      "status": "Working prototype",
+      "source": "https://github.com/loktrishal-05/CodeKiln",
+      "demo": "https://loktrishal-05.github.io/CodeKiln/",
+      "image": "/projects/codekiln-art.webp",
+      "imageAlt": "CodeKiln title card, not a screenshot of the application",
+      "points": [
+        "On pallets/click 8.5.1, 5 of 8 planned tasks passed every gate, checked in a no-network sandbox.",
+        "All 20 of 20 cheating attempts scored 0.0; model spend was $0 on a free tier."
+      ],
+      "outcome": "5 validated task packages; 20 / 20 cheats scored zero."
+    },
     {
       "id": "kinsight",
       "title": "KinSight — Inherited-Risk Navigator",
@@ -347,7 +408,7 @@
       "demo": null,
       "image": "/projects/legal-art.webp",
       "imageAlt": "Legal intelligence concept illustration, not a screenshot of the application",
-      "featured": true,
+      "featured": false,
       "imageCaption": "Project concept illustration",
       "filterGroup": "AI & ML",
       "imageWidth": 1440,
@@ -411,7 +472,7 @@
       "demo": "https://edu-nova-dun.vercel.app",
       "image": "/projects/edunova-art.webp",
       "imageAlt": "EduNova concept illustration, not a screenshot of the application",
-      "featured": true,
+      "featured": false,
       "imageCaption": "Project concept illustration",
       "filterGroup": "Web & product",
       "imageWidth": 1440,
@@ -728,7 +789,7 @@
     "source": "Source",
     "demo": "Open demo",
     "earlierWork": "Earlier work",
-    "showMore": "Explore all 13 projects",
+    "showMore": "Explore all 15 projects",
     "showLess": "Close the index",
     "menu": "Open menu",
     "closeMenu": "Close menu",
