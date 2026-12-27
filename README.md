@@ -1,5 +1,9 @@
 # Loktrishal K — cinematic portfolio
 
+**Live: https://loktrishal-portfolio-cinematic.vercel.app**
+
+Personal portfolio of Loktrishal K, an AI and full-stack developer studying B.Tech AI & Data Science. One page with projects, skills, recognition, a résumé to download and contact links.
+
 A separate new portfolio with an original live Three.js kinetic sculpture, scroll-linked hero, wide-screen horizontal project exhibition and accessible responsive content. The rejected avatar video is removed.
 
 - Repository: https://github.com/loktrishal-05/loktrishal-portfolio-cinematic
