@@ -98,6 +98,24 @@
     "asset": "/certificates/credential-11.webp"
   },
   {
+    "title": "Night Shift Hackathon 2026 — Participation",
+    "issuer": "WeMakeDevs; sponsored by Sonar and Future AGI",
+    "date": "2026-12-24",
+    "id": "credential-17",
+    "type": "Participation",
+    "category": "Participation",
+    "asset": "/certificates/credential-17.webp"
+  },
+  {
+    "title": "DevFest Coimbatore 2026 — Participation (Kumaraguru Campus, Coimbatore)",
+    "issuer": "Google Developer Group Coimbatore",
+    "date": "2026-12-12",
+    "id": "credential-18",
+    "type": "Participation",
+    "category": "Participation",
+    "asset": "/certificates/credential-18.pdf"
+  },
+  {
     "title": "Bharatiya Antariksh Hackathon 2026 — Participation and successful idea submission",
     "issuer": "ISRO / Hack2skill",
     "id": "credential-12",

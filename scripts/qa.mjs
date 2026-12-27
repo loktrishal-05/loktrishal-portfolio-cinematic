@@ -32,7 +32,7 @@ try {
     await ready(page);
     assert.equal(await page.locator('video').count(), 0);
     assert.equal(await page.locator('#project-list .project').count(), 6);
-    assert.equal(await page.locator('#credential-list .credential').count(), 16);
+    assert.equal(await page.locator('#credential-list .credential').count(), 18);
     const scene = await page.locator('#scene-wrap').getAttribute('data-scene-state');
     const triggers = await page.evaluate(() => window.__portfolio.scroll.getAll().map(t => t.vars.id).filter(Boolean));
     assert.equal(scene, 'ready');
@@ -62,7 +62,7 @@ try {
       assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'), 'false');
     }
     await page.locator('#show-projects').click();
-    assert.equal(await page.locator('#archive-list .archive-row').count(), 13);
+    assert.equal(await page.locator('#archive-list .archive-row').count(), 15);
     await page.locator('#project-filters button').nth(1).click();
     assert.ok(await page.locator('#archive-list .archive-row').count() > 0);
     await page.locator('#project-filters button').first().click();
