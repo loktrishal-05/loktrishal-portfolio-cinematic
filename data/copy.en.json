@@ -230,6 +230,68 @@
   ],
   "projects": [
     {
+      "id": "flakeledger",
+      "title": "FlakeLedger — Overnight Flaky-Test Repair",
+      "shortTitle": "FlakeLedger",
+      "category": "Developer tools",
+      "year": "2026",
+      "description": "An overnight agent crew that finds flaky tests, asks the Tirion coding agent for a fix in an isolated Git worktree and replays the failing seeds to prove it. A pull request is marked ready only after the SonarQube gate passes.",
+      "tech": [
+        "TypeScript",
+        "Node.js",
+        "AI agents",
+        "MCP",
+        "SonarQube"
+      ],
+      "status": "Hackathon project",
+      "source": "https://github.com/loktrishal-05/flakeledger",
+      "image": "/projects/flakeledger-art.webp",
+      "imageAlt": "FlakeLedger concept illustration, not a screenshot of the application",
+      "featured": true,
+      "imageCaption": "Project concept illustration",
+      "filterGroup": "AI & ML",
+      "imageWidth": 1440,
+      "imageHeight": 480,
+      "points": [
+        "Hunts intermittent tests with seeded runs, has a coding agent repair them, and rejects patches that cheat.",
+        "Replays failing and fresh seeds to prove each fix before a draft pull request is marked ready.",
+        "Records every step in an append-only, hash-chained ledger, so a crash never repeats finished work."
+      ],
+      "outcome": "Official run: 6 h 25 min unattended, 71,098 test attempts, 0 repeated after a real crash.",
+      "event": "WeMakeDevs Night Shift 2026"
+    },
+    {
+      "id": "codekiln",
+      "title": "CodeKiln — Tasks for Testing AI Coding Agents",
+      "shortTitle": "CodeKiln",
+      "category": "AI evaluation",
+      "year": "2026",
+      "description": "Turns a software repository into validated, tamper-resistant feature tasks for evaluating AI coding agents. A model may propose a task; only running it in a no-network sandbox decides whether it is kept.",
+      "tech": [
+        "Python",
+        "Docker",
+        "Harbor",
+        "SQLite",
+        "LLM evaluation"
+      ],
+      "status": "Working prototype",
+      "source": "https://github.com/loktrishal-05/CodeKiln",
+      "demo": "https://loktrishal-05.github.io/CodeKiln/",
+      "image": "/projects/codekiln-art.webp",
+      "imageAlt": "CodeKiln concept illustration, not a screenshot of the application",
+      "featured": true,
+      "imageCaption": "Project concept illustration",
+      "filterGroup": "AI & ML",
+      "imageWidth": 1440,
+      "imageHeight": 480,
+      "points": [
+        "Reads a repository at a pinned commit and lets a model propose a feature with its solution and tests.",
+        "Checks every task by running it in a no-network sandbox, against deliberately wrong solutions and cheating agents.",
+        "Keeps rejected candidates with the exact reason they failed."
+      ],
+      "outcome": "On pallets/click, 5 of 8 planned tasks passed every gate and all 20 cheating attempts scored 0."
+    },
+    {
       "id": "kinsight",
       "title": "KinSight — Inherited-Risk Navigator",
       "shortTitle": "KinSight",
@@ -671,6 +733,24 @@
       "asset": "/certificates/credential-11.webp"
     },
     {
+      "title": "Night Shift Hackathon 2026 — Participation",
+      "issuer": "WeMakeDevs; sponsored by Sonar and Future AGI",
+      "date": "2026-12-24",
+      "id": "credential-17",
+      "type": "Participation",
+      "category": "Participation",
+      "asset": "/certificates/credential-17.webp"
+    },
+    {
+      "title": "DevFest Coimbatore 2026 — Participation (Kumaraguru Campus, Coimbatore)",
+      "issuer": "Google Developer Group Coimbatore",
+      "date": "2026-12-12",
+      "id": "credential-18",
+      "type": "Participation",
+      "category": "Participation",
+      "asset": "/certificates/credential-18.pdf"
+    },
+    {
       "title": "Bharatiya Antariksh Hackathon 2026 — Participation and successful idea submission",
       "issuer": "ISRO / Hack2skill",
       "id": "credential-12",
@@ -728,7 +808,7 @@
     "source": "Source",
     "demo": "Open demo",
     "earlierWork": "Earlier work",
-    "showMore": "Explore all 13 projects",
+    "showMore": "Explore all 15 projects",
     "showLess": "Close the index",
     "menu": "Open menu",
     "closeMenu": "Close menu",
@@ -741,7 +821,7 @@
     "skillsHeading": "One connected toolkit.",
     "credentialsHeading": "Learning leaves a trace.",
     "filterLabel": "Filter projects",
-    "credentialsDescription": "16 milestones. Explore the cards and open the original certificates.",
+    "credentialsDescription": "18 milestones. Explore the cards and open the original certificates.",
     "credentialsNote": "Awards, participation and course completions are labelled individually.",
     "projectNote": "Demo and prototype limits are included in each project description.",
     "featuredLabel": "Selected project",
@@ -762,7 +842,7 @@
     "backToTop": "Back to top",
     "copyright": "Copyright 2026 Loktrishal K",
     "aboutLabel": "About me",
-    "workDescription": "Six projects. Six different worlds.",
+    "workDescription": "Eight projects. Eight different worlds.",
     "recognitionLabel": "Recognition",
     "seeAllCredentials": "See all credentials",
     "scrollHint": "Scroll to unfold",
@@ -777,7 +857,7 @@
     "motionAvailable": "Interactive 3D sculpture ready",
     "motionUnavailable": "Static sculpture view",
     "heroTagline": "AI ideas.\nReal-world impact.",
-    "projectCount": "Six selected explorations",
+    "projectCount": "Eight selected explorations",
     "backToWork": "Back to work",
     "locationAvailability": "Chennai, India\nAvailable for what's next.",
     "storySmall": "Models / Interfaces / Systems",
@@ -803,7 +883,7 @@
     "internshipsDescription": "2 internships, each with a certificate you can open.",
     "previousCertificates": "Previous certificates",
     "nextCertificates": "Next certificates",
-    "certificateBrowse": "16 credentials / swipe to explore",
+    "certificateBrowse": "18 credentials / swipe to explore",
     "terminalPrompt": "> building what comes next",
     "downloadResume": "Download Resume",
     "awardsHeading": "Awards",

@@ -27,7 +27,7 @@ try {
     await page.locator('#skills').screenshot({ path: `artifacts/v3/${width}-skills.png` });
     await page.locator('#credentials').scrollIntoViewIfNeeded();
     await page.waitForTimeout(700);
-    assert.equal(await page.locator('.credential').count(), 16);
+    assert.equal(await page.locator('.credential').count(), 18);
     await page.locator('#credentials').screenshot({ path: `artifacts/v3/${width}-certificates.png` });
     const before = await page.locator('#credential-list').evaluate(n => n.scrollLeft);
     await page.locator('#certificate-next').click();

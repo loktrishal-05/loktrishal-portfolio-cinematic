@@ -224,7 +224,7 @@ async function setupExperience(copy) {
       const track = $('#project-list');
       const distance = () => Math.max(0, track.scrollWidth - innerWidth);
       const gallery = gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { id: 'gallery', trigger: '#work', pin: '.work-stage', start: 'top top', end: () => `+=${distance() * 0.85}`, scrub: 0.75, invalidateOnRefresh: true,
-        onUpdate: self => { $('#gallery-current').textContent = String(Math.min(6, 1 + Math.floor(self.progress * 6))).padStart(2, '0'); gsap.set('.gallery-line span', { scaleX: self.progress }); },
+        onUpdate: self => { $('#gallery-current').textContent = String(Math.min(copy.projects.filter(p => p.featured).length, 1 + Math.floor(self.progress * copy.projects.filter(p => p.featured).length))).padStart(2, '0'); gsap.set('.gallery-line span', { scaleX: self.progress }); },
       } });
       gsap.utils.toArray('.project-media').forEach((figure, index) => {
         if (!index) return;
