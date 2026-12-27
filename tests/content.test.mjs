@@ -115,6 +115,8 @@ test('the rendered sculpture fallback is web-readable without loading any video'
     if (format === 'webp') {
       assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
       assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+      // A page screenshot is opaque; the sculpture-only render must carry an alpha channel.
+      assert.ok(bytes.toString('ascii', 12, 16) === 'VP8X' && bytes[20] & 0x10, 'poster has transparency');
     }
   }
 });
